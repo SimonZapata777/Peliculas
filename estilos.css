@@ -1,0 +1,386 @@
+/* =========================================
+   VARIABLES Y BASE
+========================================= */
+:root {
+    --rojo-cine: #1126e2;
+    --dorado: #ffffff;
+    --negro-fondo: #000000;
+    --negro-suave: #121212;
+    --gris-carrusel: #d1d1d1;
+    --blanco: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--gris-carrusel);
+}
+
+
+/* =========================================
+   AUTENTICACIÓN (MEJORADA)
+========================================= */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 80%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.auth-card {
+    background: var(--blanco);
+    padding: 40px 35px;
+    border-radius: 16px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(229, 9, 20, 0.2);
+    transition: 0.3s;
+}
+
+.auth-card:hover {
+    transform: translateY(-3px);
+}
+
+.logo-cine span,
+.logo-white span {
+    color: var(--rojo-cine);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.auth-card input:focus {
+    border-color: var(--rojo-cine);
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.3);
+}
+
+.auth-card button {
+    background: var(--rojo-cine);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 3px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.auth-card button:hover {
+    background: #b20710;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   HEADER Y CONTROLES
+========================================= */
+.header {
+    background: var(--negro-suave);
+    color: var(--blanco);
+    padding: 15px 5%;
+    border-bottom: 3px solid var(--rojo-cine);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.controles-wrapper {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   SECCIÓN CARRUSEL (RECIENTES)
+========================================= */
+.carrusel-section {
+    padding: 20px 5%;
+}
+
+.carrusel-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.card-reciente {
+    min-width: 180px;
+    background: var(--blanco);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+/* ✨ EFECTO DORADO AL PASAR EL CURSOR */
+.card-reciente:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.3),
+        0 0 20px rgba(212, 175, 55, 0.8);
+    border: 2px solid var(--dorado);
+}
+
+.card-reciente img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-reciente h4 {
+    padding: 10px;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+
+/* =========================================
+   SECCIÓN GRID (MI COLECCIÓN)
+========================================= */
+.grid-section {
+    background: var(--negro-fondo);
+    padding: 40px 5%;
+    min-height: 500px;
+}
+
+.titulo-dorado {
+    color: var(--dorado);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.movie-card {
+    background: var(--negro-suave);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #333;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.03);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    color: var(--blanco);
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.movie-info p {
+    color: var(--dorado);
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.movie-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.4s;
+    padding: 20px;
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+.btn-agregar {
+    background: var(--rojo-cine);
+    color: white;
+    border: 1px solid var(--dorado);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-editar {
+    background: var(--dorado);
+    color: black;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+    width: 80%;
+}
+
+.btn-eliminar {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 80%;
+}
+
+.btn-detalles {
+    background: var(--blanco);
+    color: var(--negro-fondo);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+    width: 80%;
+}
+
+.btn-detalles:hover {
+    background: #eee;
+}
+
+
+/* =========================================
+   MODAL PERSONALIZADO
+========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-card-custom {
+    background: var(--negro-suave);
+    width: 450px;
+    border: 1px solid var(--dorado);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-header-rojo {
+    background: var(--rojo-cine);
+    padding: 20px;
+    color: white;
+    position: relative;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-body label {
+    color: var(--dorado);
+    font-size: 0.75rem;
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+    width: 100%;
+    background: #222;
+    border: 1px solid #444;
+    color: #ccc;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+.btn-guardar-rojo {
+    width: 100%;
+    background: var(--rojo-cine);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #777;
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   FICHA DETALLE
+========================================= */
+.info-ficha {
+    width: 550px !important;
+}
+
+.ficha-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.ficha-layout img {
+    width: 160px;
+    border-radius: 8px;
+    border: 2px solid var(--dorado);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.ficha-datos p {
+    color: #bbb;
+    margin: 10px 0;
+    font-size: 0.9rem;
+}
+
+.ficha-datos strong {
+    color: var(--dorado);
+}

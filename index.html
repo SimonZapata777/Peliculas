@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Family</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div id="seccionAcceso" class="auth-overlay">
+        <div class="auth-card">
+            <h1 class="logo-cine">My<span>Family</span></h1>
+            <div class="auth-tabs">
+                <button id="tabLogin" class="tab-btn active" onclick="mostrarLogin()">Login</button>
+                <button id="tabRegistro" class="tab-btn" onclick="mostrarRegistro()">Register</button>
+            </div>
+            
+            <div id="cajaLogin">
+                <div class="input-group"><label>Usuario</label><input type="text" id="logUser" placeholder="Tu usuario"></div>
+                <div class="input-group"><label>Contraseña</label><input type="password" id="logPass" placeholder="Tu contraseña"></div>
+                <button onclick="login()" class="btn-principal">Entrar</button>
+            </div>
+
+            <div id="cajaRegistro" style="display: none;">
+                <div class="input-group"><label>Nombre</label><input type="text" id="regNombre" placeholder="Tu nombre"></div>
+                <div class="input-group"><label>Email</label><input type="email" id="regEmail" placeholder="correo@ejemplo.com"></div>
+                <div class="input-group"><label>Usuario</label><input type="text" id="regUser" placeholder="Crea un usuario"></div>
+                <div class="input-group"><label>Contraseña</label><input type="password" id="regPass" placeholder="Crea una clave"></div>
+                <button onclick="registrar()" class="btn-principal btn-registro">Crear Cuenta</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenidoApp" style="display: none;">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo-white">Cine<span>Premium</span></h1>
+                <div class="header-right">
+                    <span id="saludo"></span>
+                    <button id="btnAbrirFormulario" class="btn-agregar">Nueva Película</button>
+                    <button onclick="cerrarSesion()" class="btn-salir">Salir</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="carrusel-section">
+            <h2 class="section-title">Películas Recientes</h2>
+            <div id="carruselRecientes" class="carrusel-container"></div>
+            
+            <div class="controles-wrapper">
+                <input type="text" id="buscador" placeholder="🔍 Buscar película...">
+                <select id="filtroGenero">
+                    <option value="Todos">Todos los géneros</option>
+                    <option value="Acción">Acción</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Terror">Terror</option>
+                    <option value="Comedia">Comedia</option>
+                    <option value="Suspenso">Suspenso</option>
+                    <option value="Ciencia Ficción">Ciencia Ficción</option>
+                </select>
+                <span id="contador">Películas: 0</span>
+            </div>
+        </section>
+
+        <section class="grid-section">
+            <h2 class="titulo-dorado">Mi Colección</h2>
+            <main id="contenedorPeliculas" class="movies-grid"></main>
+        </section>
+
+        <div id="modalFormulario" class="modal-overlay">
+            <div class="modal-card-custom">
+                <div class="modal-header-rojo">
+                    <h2 id="modalTitulo">Registrar Película</h2>
+                    <span id="btnCerrarX" class="close-x">&times;</span>
+                </div>
+                <form id="formPelicula" class="modal-body">
+                    <input type="hidden" id="editIndex" value="-1">
+                    <label>TÍTULO DE LA OBRA</label>
+                    <input type="text" id="titulo" required>
+                    
+                    <div class="row" style="display:flex; gap:10px;">
+                        <div style="flex:1"><label>GÉNERO</label>
+                            <select id="genero">
+                                <option value="Acción">Acción</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Comedia">Comedia</option>
+                                <option value="Suspenso">Suspenso</option>
+                                <option value="Ciencia Ficción">Ciencia Ficción</option>
+                            </select>
+                        </div>
+                        <div style="flex:1"><label>AÑO</label><input type="number" id="anio"></div>
+                    </div>
+
+                    <div class="row" style="display:flex; gap:10px;">
+                        <div style="flex:1"><label>DIRECTOR</label><input type="text" id="director"></div>
+                        <div style="flex:1"><label>ESCRITOR</label><input type="text" id="escritor"></div>
+                    </div>
+
+                    <label>CALIFICACIÓN (1-10)</label>
+                    <input type="number" id="calificacion" min="1" max="10">
+                    
+                    <label>URL DE LA CARÁTULA</label>
+                    <input type="url" id="imagen" required>
+                    
+                    <label>SINOPSIS</label>
+                    <textarea id="descripcion"></textarea>
+                    
+                    <button type="submit" class="btn-guardar-rojo">Guardar Cambios</button>
+                    <button type="button" id="btnCancelar" class="btn-link">Cancelar</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="modalDetalles" class="modal-overlay">
+            <div class="modal-card-custom info-ficha">
+                <div class="modal-header-rojo">
+                    <h2 id="detTitulo">Detalles</h2>
+                    <span onclick="cerrarDetalles()" class="close-x">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="ficha-layout">
+                        <img id="detImg" src="" alt="Poster">
+                        <div class="ficha-datos">
+                            <p><strong>Año:</strong> <span id="detAnio"></span></p>
+                            <p><strong>Director:</strong> <span id="detDirector"></span></p>
+                            <p><strong>Escritor:</strong> <span id="detEscritor"></span></p>
+                            <p><strong>Género:</strong> <span id="detGenero"></span></p>
+                            <p><strong>Puntuación:</strong> <span id="detRating" style="color:gold"></span></p>
+                        </div>
+                    </div>
+                    <h3 style="color:gold; margin-top:20px; font-size:0.9rem;">SINOPSIS</h3>
+                    <p id="detSinopsis" style="color:#ccc; font-size:0.9rem; line-height:1.4;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
